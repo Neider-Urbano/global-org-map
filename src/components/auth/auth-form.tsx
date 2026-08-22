@@ -155,16 +155,6 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
             <ArrowLeft className="h-3 w-3" /> Volver al mapa
           </Link>
         </div>
-
-        <div className="mt-6 rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-center">
-          <p className="text-[10px] tracking-wider text-slate-500 uppercase">
-            Accesos de demostración
-          </p>
-          <p className="mt-1 font-mono text-[11px] text-slate-400">
-            admin@global.org · editor@global.org · viewer@global.org
-          </p>
-          <p className="mt-0.5 font-mono text-[10px] text-slate-500">contraseña: password123</p>
-        </div>
       </div>
     </div>
   );

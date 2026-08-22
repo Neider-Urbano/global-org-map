@@ -85,7 +85,10 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
-    const u = await apiPost<SessionUser>("/api/auth/login", { email, password });
+    const u = await apiPost<SessionUser>("/api/auth/login", {
+      email,
+      password,
+    });
     setUser(u);
   };
 
@@ -107,7 +110,9 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, refresh }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, register, logout, refresh }}
+    >
       {children}
     </AuthContext.Provider>
   );
