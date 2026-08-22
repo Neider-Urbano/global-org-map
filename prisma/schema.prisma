@@ -1,0 +1,162 @@
+generator client {
+  provider             = "prisma-client"
+  output               = "../src/generated/prisma"
+  moduleFormat         = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension  = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum OrgStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum BranchStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(ADMIN)
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organizations   Organization[]
+  notifications   Notification[]
+  locationChanges LocationChange[]
+}
+
+model Organization {
+  id          String    @id @default(uuid())
+  name        String
+  logo        String?
+  description String?
+  website     String?
+  phone       String?
+  email       String?
+  status      OrgStatus @default(ACTIVE)
+  employees   Int       @default(0)
+  foundedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Location of headquarters (sede principal)
+  country     String
+  countryCode String
+  state       String?
+  city        String
+  address     String
+  latitude    Float
+  longitude   Float
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  branches      Branch[]
+  socialNetworks SocialNetwork[]
+  relationsFrom OrganizationRelation[] @relation("OrgRelationFrom")
+  relationsTo   OrganizationRelation[] @relation("OrgRelationTo")
+  notifications Notification[]
+
+  @@index([countryCode])
+  @@index([userId])
+  @@index([name])
+}
+
+model Branch {
+  id        String       @id @default(uuid())
+  name      String
+  country   String
+  countryCode String
+  state     String?
+  city      String
+  address   String
+  latitude  Float
+  longitude Float
+
+  responsibleName String?
+  responsibleRole String?
+  phone           String?
+  email           String?
+  schedule        String?
+  status          BranchStatus @default(ACTIVE)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  socialNetworks SocialNetwork[]
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([countryCode])
+}
+
+model SocialNetwork {
+  id             String  @id @default(uuid())
+  platform       String
+  url            String
+  createdAt      DateTime @default(now())
+
+  organizationId String?
+  branchId       String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branch         Branch? @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([branchId])
+}
+
+model OrganizationRelation {
+  id      String @id @default(uuid())
+  fromId  String
+  toId    String
+  from    Organization @relation("OrgRelationFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to      Organization @relation("OrgRelationTo", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@unique([fromId, toId])
+}
+
+model Notification {
+  id             String   @id @default(uuid())
+  type           String
+  message        String
+  read           Boolean  @default(false)
+  organizationId String?
+  userId         String
+  createdAt      DateTime @default(now())
+
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+}
+
+model LocationChange {
+  id        String   @id @default(uuid())
+  entityType String  // ORGANIZATION | BRANCH
+  entityId  String
+  field     String
+  oldValue  String?
+  newValue  String?
+  changedAt DateTime @default(now())
+  changedById String
+  changedBy   User    @relation(fields: [changedById], references: [id])
+
+  @@index([entityId])
+}
