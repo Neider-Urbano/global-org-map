@@ -56,14 +56,14 @@ export default function OrgSidebar({
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-2xl glass-strong shadow-xl shadow-black/40">
       {/* Header */}
-      <div className="border-b border-white/5 p-3.5">
+      <div className="border-b border-[var(--app-border)] p-3.5">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="flex items-center gap-2 text-sm font-bold text-slate-100">
+            <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--app-text)]">
               <Building2 className="h-4 w-4 text-cyan-400" />
               Organizaciones
             </h2>
-            <p className="mt-0.5 text-[11px] text-slate-500">
+            <p className="mt-0.5 text-[11px] text-[var(--app-text-faint)]">
               {total ?? organizations.length} registradas · {activeCount} activas
             </p>
           </div>
@@ -81,12 +81,12 @@ export default function OrgSidebar({
 
         {/* Search */}
         <div className="relative mt-3">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--app-text-faint)]" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Filtrar por nombre, ciudad, país…"
-            className="w-full rounded-lg glass px-8 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none"
+            className="w-full rounded-lg glass px-8 py-1.5 text-xs text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:border-cyan-400/50 focus:outline-none"
           />
         </div>
 
@@ -94,7 +94,7 @@ export default function OrgSidebar({
         <div className="mt-2 flex items-center gap-1.5">
           <button
             onClick={() => setFiltersOpen((v) => !v)}
-            className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-slate-400 hover:text-slate-200"
+            className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[var(--app-text-dim)] hover:text-[var(--app-text)]"
           >
             <SlidersHorizontal className="h-3 w-3" /> Filtros
             <ChevronDown className={`h-3 w-3 transition-transform ${filtersOpen ? "rotate-180" : ""}`} />
@@ -107,7 +107,7 @@ export default function OrgSidebar({
                 className={`rounded-md px-2 py-1 text-[10px] font-medium tracking-wide uppercase transition-colors ${
                   status === s
                     ? "bg-cyan-500/15 text-cyan-300 border border-cyan-400/30"
-                    : "text-slate-500 hover:text-slate-300 border border-transparent"
+                    : "text-[var(--app-text-faint)] hover:text-[var(--app-text-dim)] border border-transparent"
                 }`}
               >
                 {s === "ALL" ? "Todas" : STATUS_LABEL[s]}
@@ -122,15 +122,15 @@ export default function OrgSidebar({
         {loading && (
           <div className="space-y-2 p-1">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-16 animate-pulse rounded-xl bg-white/5" />
+              <div key={i} className="h-16 animate-pulse rounded-xl bg-[var(--app-tint-2)]" />
             ))}
           </div>
         )}
 
         {!loading && filtered.length === 0 && (
           <div className="px-4 py-10 text-center">
-            <Layers className="mx-auto mb-2 h-6 w-6 text-slate-600" />
-            <p className="text-sm text-slate-500">No se encontraron organizaciones</p>
+            <Layers className="mx-auto mb-2 h-6 w-6 text-[var(--app-text-faint)]" />
+            <p className="text-sm text-[var(--app-text-faint)]">No se encontraron organizaciones</p>
           </div>
         )}
 
@@ -144,25 +144,25 @@ export default function OrgSidebar({
                 className={`w-full rounded-xl border p-2.5 text-left transition-all ${
                   active
                     ? "border-cyan-400/50 bg-cyan-500/10 shadow-[0_0_16px_rgba(34,211,238,0.2)]"
-                    : "border-transparent bg-white/[0.03] hover:bg-white/[0.07] hover:border-white/10"
+                    : "border-transparent bg-[var(--app-tint-1)] hover:bg-[var(--app-tint-3)] hover:border-[var(--app-border)]"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-gradient-to-br from-slate-800 to-slate-900 text-base">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[var(--app-border)] bg-gradient-to-br from-slate-800 to-slate-900 text-base">
                     {org.logo || "◈"}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="truncate text-[13px] font-semibold text-slate-100">
+                      <span className="truncate text-[13px] font-semibold text-[var(--app-text)]">
                         {org.name}
                       </span>
                     </div>
-                    <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-500">
+                    <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--app-text-faint)]">
                       <span className="truncate">
                         {org.city}, {org.country}
                       </span>
                     </div>
-                    <div className="mt-1 flex items-center gap-2 text-[10px] text-slate-500">
+                    <div className="mt-1 flex items-center gap-2 text-[10px] text-[var(--app-text-faint)]">
                       <span className="flex items-center gap-0.5">
                         <Layers className="h-3 w-3" />
                         {org.branchCount} {org.branchCount === 1 ? "sucursal" : "sucursales"}
@@ -171,7 +171,7 @@ export default function OrgSidebar({
                         className={`rounded-full px-1.5 py-px font-semibold ${
                           org.status === "ACTIVE"
                             ? "bg-emerald-500/15 text-emerald-400"
-                            : "bg-slate-500/20 text-slate-400"
+                            : "bg-slate-500/20 text-[var(--app-text-dim)]"
                         }`}
                       >
                         {STATUS_LABEL[org.status]}

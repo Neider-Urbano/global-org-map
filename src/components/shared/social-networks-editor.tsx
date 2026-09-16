@@ -28,7 +28,7 @@ export default function SocialNetworksEditor({
   return (
     <div className="space-y-2">
       {value.length === 0 && (
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-[var(--app-text-faint)]">
           Sin redes sociales registradas
         </p>
       )}
@@ -56,7 +56,7 @@ export default function SocialNetworksEditor({
           <button
             type="button"
             onClick={() => remove(index)}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[var(--app-text-dim)] transition-colors hover:bg-rose-500/10 hover:text-rose-300"
             aria-label="Quitar red social"
           >
             <X className="h-4 w-4" />
@@ -69,7 +69,7 @@ export default function SocialNetworksEditor({
           onClick={() =>
             onChange([...value, { platform: "instagram", url: "" }])
           }
-          className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 transition-all hover:bg-white/10 hover:text-cyan-300"
+          className="flex items-center gap-1.5 rounded-lg border border-[var(--app-border)] bg-[var(--app-tint-2)] px-3 py-1.5 text-xs font-medium text-[var(--app-text-dim)] transition-all hover:bg-[var(--app-tint-4)] hover:text-cyan-300"
         >
           <Plus className="h-3.5 w-3.5" /> Agregar red social
         </button>

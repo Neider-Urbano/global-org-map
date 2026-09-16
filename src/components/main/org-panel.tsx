@@ -39,7 +39,7 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
       className="pointer-events-auto absolute top-20 right-4 bottom-4 z-[600] flex w-[22rem] flex-col overflow-hidden rounded-2xl glass-strong shadow-xl shadow-black/50"
     >
       {/* Header */}
-      <div className="relative overflow-hidden border-b border-white/5 p-4">
+      <div className="relative overflow-hidden border-b border-[var(--app-border)] p-4">
         <div className="pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-cyan-500/10 blur-3xl" />
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
@@ -47,10 +47,10 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
               {org.logo || "◈"}
             </span>
             <div>
-              <h2 className="max-w-[13rem] truncate text-base leading-tight font-bold text-slate-100">
+              <h2 className="max-w-[13rem] truncate text-base leading-tight font-bold text-[var(--app-text)]">
                 {org.name}
               </h2>
-              <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-400">
+              <div className="mt-0.5 flex items-center gap-1.5 text-xs text-[var(--app-text-dim)]">
                 <MapPin className="h-3 w-3 text-cyan-400" />
                 {org.city}
                 {org.state ? `, ${org.state}` : ""} · {org.country}
@@ -61,7 +61,7 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
             {canEdit && onEdit && (
               <button
                 onClick={onEdit}
-                className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-cyan-300"
+                className="grid h-8 w-8 place-items-center rounded-lg text-[var(--app-text-dim)] transition-colors hover:bg-[var(--app-tint-4)] hover:text-cyan-300"
                 aria-label="Editar"
               >
                 <Pencil className="h-4 w-4" />
@@ -69,7 +69,7 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
             )}
             <button
               onClick={onClose}
-              className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-rose-300"
+              className="grid h-8 w-8 place-items-center rounded-lg text-[var(--app-text-dim)] transition-colors hover:bg-[var(--app-tint-4)] hover:text-rose-300"
               aria-label="Cerrar"
             >
               <X className="h-4 w-4" />
@@ -83,13 +83,13 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
             className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
               org.status === "ACTIVE"
                 ? "bg-emerald-500/15 text-emerald-400"
-                : "bg-slate-500/20 text-slate-400"
+                : "bg-slate-500/20 text-[var(--app-text-dim)]"
             }`}
           >
             {STATUS_LABEL[org.status]}
           </span>
           {org.foundedAt && (
-            <span className="flex items-center gap-1 text-[11px] text-slate-500">
+            <span className="flex items-center gap-1 text-[11px] text-[var(--app-text-faint)]">
               <Calendar className="h-3 w-3" />
               Fundada {new Date(org.foundedAt).getFullYear()}
             </span>
@@ -100,7 +100,7 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
       {/* Scrollable body */}
       <div className="flex-1 overflow-y-auto p-4">
         {org.description && (
-          <p className="mb-4 text-[13px] leading-relaxed text-slate-400">
+          <p className="mb-4 text-[13px] leading-relaxed text-[var(--app-text-dim)]">
             {org.description}
           </p>
         )}
@@ -125,7 +125,7 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
         {/* Branches */}
         {org.branches.length > 0 && (
           <div className="mt-4">
-            <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
+            <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-widest text-[var(--app-text-dim)] uppercase">
               <Layers className="h-3.5 w-3.5 text-cyan-400" />
               Sucursales ({org.branches.length})
             </h3>
@@ -133,7 +133,7 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
               {org.branches.map((b) => (
                 <div
                   key={b.id}
-                  className="flex items-center gap-2.5 rounded-xl border border-white/5 bg-white/[0.03] p-2.5 transition-colors hover:border-white/10"
+                  className="flex items-center gap-2.5 rounded-xl border border-[var(--app-border)] bg-[var(--app-tint-1)] p-2.5 transition-colors hover:border-[var(--app-border)]"
                 >
                   <span
                     className={`h-2 w-2 shrink-0 rounded-full ${
@@ -143,16 +143,16 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
                     }`}
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[13px] font-medium text-slate-100">
+                    <div className="truncate text-[13px] font-medium text-[var(--app-text)]">
                       {b.name}
                     </div>
-                    <div className="truncate text-[11px] text-slate-500">
+                    <div className="truncate text-[11px] text-[var(--app-text-faint)]">
                       {b.city}
                       {b.country !== org.country ? `, ${b.country}` : ""}
                     </div>
                   </div>
                   {b.responsibleName && (
-                    <div className="flex items-center gap-1 text-[10px] text-slate-500">
+                    <div className="flex items-center gap-1 text-[10px] text-[var(--app-text-faint)]">
                       <User className="h-3 w-3" />
                       {b.responsibleName.split(" ")[0]}
                     </div>
@@ -165,7 +165,7 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
       </div>
 
       {/* Footer */}
-      <div className="border-t border-white/5 p-3">
+      <div className="border-t border-[var(--app-border)] p-3">
         <Link
           href={`/organizations/${org.id}`}
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500/25 to-violet-500/25 border border-cyan-400/40 py-2.5 text-sm font-semibold text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.2)] transition-all hover:from-cyan-500/35 hover:to-violet-500/35"
@@ -179,12 +179,12 @@ export default function OrgPanel({ org, onClose, onEdit }: OrgPanelProps) {
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-white/5 bg-white/[0.03] p-2.5 text-center">
-      <div className="mx-auto mb-1 flex h-6 w-6 items-center justify-center rounded-lg bg-white/5">
+    <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-tint-1)] p-2.5 text-center">
+      <div className="mx-auto mb-1 flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--app-tint-2)]">
         {icon}
       </div>
-      <div className="text-base leading-tight font-bold text-slate-100">{value}</div>
-      <div className="text-[10px] text-slate-500">{label}</div>
+      <div className="text-base leading-tight font-bold text-[var(--app-text)]">{value}</div>
+      <div className="text-[10px] text-[var(--app-text-faint)]">{label}</div>
     </div>
   );
 }
@@ -202,7 +202,7 @@ function ContactSection({ org }: { org: OrganizationDetail }) {
   return (
     <div className="mb-2 space-y-1.5">
       {items.map((i, idx) => (
-        <div key={idx} className="flex items-center gap-2.5 text-[12px] text-slate-400">
+        <div key={idx} className="flex items-center gap-2.5 text-[12px] text-[var(--app-text-dim)]">
           {i.icon}
           {i.href ? (
             <a

@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { SessionUser } from "@/types";
 import { api, apiPost } from "@/lib/client";
+import { LANG_STORAGE_KEY, THEME_STORAGE_KEY, dict, type DictSection, type Lang } from "@/lib/i18n";
 
 interface AuthContextValue {
   user: SessionUser | null;
@@ -23,7 +24,43 @@ export function useAuth() {
   return ctx;
 }
 
-export function Providers({ children }: { children: React.ReactNode }) {
+type Theme = "dark" | "light";
+
+interface ThemeContextValue {
+  theme: Theme;
+  setTheme: (t: Theme) => void;
+  toggleTheme: () => void;
+}
+
+const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+export function useTheme() {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error("useTheme debe usarse dentro de <Providers>");
+  return ctx;
+}
+
+interface LanguageContextValue {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  t: <S extends DictSection>(section: S, key: keyof (typeof dict)[S]) => string;
+}
+
+const LanguageContext = createContext<LanguageContextValue | null>(null);
+
+export function useLanguage() {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) throw new Error("useLanguage debe usarse dentro de <Providers>");
+  return ctx;
+}
+
+export function Providers({
+  children,
+  initialTheme = "dark",
+}: {
+  children: React.ReactNode;
+  initialTheme?: Theme;
+}) {
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -35,7 +72,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>{children}</AuthProvider>
+      <ThemeProvider initialTheme={initialTheme}>
+        <LanguageProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </LanguageProvider>
+      </ThemeProvider>
       <Toaster
         position="bottom-right"
         theme="dark"
@@ -50,6 +91,68 @@ export function Providers({ children }: { children: React.ReactNode }) {
       />
     </QueryClientProvider>
   );
+}
+
+function ThemeProvider({
+  children,
+  initialTheme,
+}: {
+  children: React.ReactNode;
+  initialTheme: Theme;
+}) {
+  // initialTheme viene del layout raíz (Server Component), que ya leyó la
+  // cookie y renderizó el <html> con la clase correcta — server y cliente
+  // arrancan del mismo valor, sin inspeccionar `document` (eso es lo que
+  // causaba el mismatch de hidratación).
+  const [theme, setThemeState] = useState<Theme>(initialTheme);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
+
+  const setTheme = (t: Theme) => {
+    setThemeState(t);
+    // Cookie (no localStorage): el layout raíz la lee en el servidor para
+    // renderizar el <html> con la clase correcta desde el primer HTML, sin
+    // script de arranque ni parpadeo.
+    document.cookie = `${THEME_STORAGE_KEY}=${t}; path=/; max-age=31536000; SameSite=Lax`;
+  };
+
+  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
+
+  return <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>{children}</ThemeContext.Provider>;
+}
+
+function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const [lang, setLangState] = useState<Lang>("es");
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === "es" || saved === "en") setLangState(saved);
+      } catch {
+        // no-op
+      }
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, l);
+    } catch {
+      // no-op
+    }
+  };
+
+  const t: LanguageContextValue["t"] = (section, key) => {
+    const entry = dict[section][key] as { es: string; en: string };
+    return entry[lang];
+  };
+
+  return <LanguageContext.Provider value={{ lang, setLang, t }}>{children}</LanguageContext.Provider>;
 }
 
 function AuthProvider({ children }: { children: React.ReactNode }) {

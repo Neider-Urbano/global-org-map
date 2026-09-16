@@ -43,7 +43,7 @@ export default function SocialNetworksList({
 
   return (
     <div className={className}>
-      <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
+      <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-widest text-[var(--app-text-dim)] uppercase">
         <Share2 className="h-3.5 w-3.5 text-cyan-400" />
         Redes sociales
       </h3>

@@ -1,19 +1,14 @@
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/db";
+import { SESSION_COOKIE_NAME, signToken, verifyToken } from "@/lib/jwt";
+import type { SessionPayload } from "@/lib/jwt";
 import type { Role } from "@/generated/prisma/client";
 
-const JWT_SECRET = process.env.JWT_SECRET ?? "dev-secret-change-me";
-const COOKIE_NAME = "gol_session";
-const SESSION_TTL = 60 * 60 * 24 * 7; // 7 days
+export type { SessionPayload } from "@/lib/jwt";
+export { signToken, verifyToken } from "@/lib/jwt";
 
-export interface SessionPayload {
-  userId: string;
-  email: string;
-  name: string;
-  role: Role;
-}
+const SESSION_TTL = 60 * 60 * 24 * 7; // 7 days
 
 export function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, 10);
@@ -24,18 +19,6 @@ export function verifyPassword(
   hash: string,
 ): Promise<boolean> {
   return bcrypt.compare(password, hash);
-}
-
-export function signToken(payload: SessionPayload): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
-}
-
-export function verifyToken(token: string): SessionPayload | null {
-  try {
-    return jwt.verify(token, JWT_SECRET) as SessionPayload;
-  } catch {
-    return null;
-  }
 }
 
 function toPayload(user: {
@@ -49,7 +32,7 @@ function toPayload(user: {
 
 export async function getSessionUser(): Promise<SessionPayload | null> {
   const store = await cookies();
-  const token = store.get(COOKIE_NAME)?.value;
+  const token = store.get(SESSION_COOKIE_NAME)?.value;
   if (!token) return null;
   const payload = verifyToken(token);
   if (!payload) return null;
@@ -68,7 +51,7 @@ export async function setSessionCookie(user: {
   role: Role;
 }) {
   const store = await cookies();
-  store.set(COOKIE_NAME, signToken(toPayload(user)), {
+  store.set(SESSION_COOKIE_NAME, signToken(toPayload(user)), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
@@ -79,5 +62,5 @@ export async function setSessionCookie(user: {
 
 export async function clearSessionCookie() {
   const store = await cookies();
-  store.delete(COOKIE_NAME);
+  store.delete(SESSION_COOKIE_NAME);
 }

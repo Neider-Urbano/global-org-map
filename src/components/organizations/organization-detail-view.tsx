@@ -61,7 +61,7 @@ export default function OrganizationDetailView({ id }: { id: string }) {
       <div className="grid min-h-[60vh] place-items-center">
         <div className="text-center">
           <Loader2 className="mx-auto h-8 w-8 animate-spin text-cyan-400" />
-          <p className="mt-3 text-sm text-slate-500">Cargando organización…</p>
+          <p className="mt-3 text-sm text-[var(--app-text-faint)]">Cargando organización…</p>
         </div>
       </div>
     );
@@ -71,11 +71,11 @@ export default function OrganizationDetailView({ id }: { id: string }) {
     return (
       <div className="grid min-h-[60vh] place-items-center px-4 text-center">
         <div>
-          <Building2 className="mx-auto mb-3 h-10 w-10 text-slate-600" />
-          <p className="text-lg font-semibold text-slate-200">
+          <Building2 className="mx-auto mb-3 h-10 w-10 text-[var(--app-text-faint)]" />
+          <p className="text-lg font-semibold text-[var(--app-text)]">
             Organización no encontrada
           </p>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[var(--app-text-faint)]">
             Es posible que haya sido eliminada o que la URL sea incorrecta.
           </p>
           <Link
@@ -120,7 +120,7 @@ export default function OrganizationDetailView({ id }: { id: string }) {
       {/* Back */}
       <Link
         href="/organizations"
-        className="mb-5 inline-flex items-center gap-1.5 text-xs text-slate-400 transition-colors hover:text-cyan-300"
+        className="mb-5 inline-flex items-center gap-1.5 text-xs text-[var(--app-text-dim)] transition-colors hover:text-cyan-300"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Volver a organizaciones
       </Link>
@@ -132,8 +132,8 @@ export default function OrganizationDetailView({ id }: { id: string }) {
             {org.logo || "◈"}
           </span>
           <div>
-            <h1 className="text-2xl font-bold text-slate-100">{org.name}</h1>
-            <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+            <h1 className="text-2xl font-bold text-[var(--app-text)]">{org.name}</h1>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[var(--app-text-faint)]">
               <span className="flex items-center gap-1">
                 <MapPin className="h-3.5 w-3.5 text-cyan-400" />
                 {org.city}
@@ -143,7 +143,7 @@ export default function OrganizationDetailView({ id }: { id: string }) {
                 className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                   org.status === "ACTIVE"
                     ? "bg-emerald-500/15 text-emerald-400"
-                    : "bg-slate-500/20 text-slate-400"
+                    : "bg-slate-500/20 text-[var(--app-text-dim)]"
                 }`}
               >
                 {STATUS_LABEL[org.status]}
@@ -168,7 +168,7 @@ export default function OrganizationDetailView({ id }: { id: string }) {
             <>
               <button
                 onClick={() => setOrgForm(org)}
-                className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:bg-white/10"
+                className="flex items-center gap-1.5 rounded-lg border border-[var(--app-border)] bg-[var(--app-tint-2)] px-3.5 py-2 text-xs font-medium text-[var(--app-text-dim)] transition-all hover:bg-[var(--app-tint-4)]"
               >
                 <Edit3 className="h-3.5 w-3.5" /> Editar
               </button>
@@ -217,7 +217,7 @@ export default function OrganizationDetailView({ id }: { id: string }) {
           {/* Description */}
           {org.description && (
             <div className="rounded-2xl glass p-4">
-              <p className="text-sm leading-relaxed text-slate-300">
+              <p className="text-sm leading-relaxed text-[var(--app-text-dim)]">
                 {org.description}
               </p>
             </div>
@@ -225,10 +225,10 @@ export default function OrganizationDetailView({ id }: { id: string }) {
 
           {/* Contact */}
           <div className="rounded-2xl glass p-4">
-            <h3 className="mb-3 text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
+            <h3 className="mb-3 text-[11px] font-semibold tracking-widest text-[var(--app-text-dim)] uppercase">
               Contacto
             </h3>
-            <div className="space-y-2 text-sm text-slate-400">
+            <div className="space-y-2 text-sm text-[var(--app-text-dim)]">
               {org.website && (
                 <a
                   href={org.website}
@@ -255,7 +255,7 @@ export default function OrganizationDetailView({ id }: { id: string }) {
                 </div>
               )}
               {!org.website && !org.email && !org.phone && !org.address && (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--app-text-faint)]">
                   Sin información de contacto
                 </p>
               )}
@@ -275,8 +275,8 @@ export default function OrganizationDetailView({ id }: { id: string }) {
       <div className="mt-6 grid gap-5 lg:grid-cols-5">
         {/* Branches */}
         <div className="overflow-hidden rounded-2xl glass-strong lg:col-span-3">
-          <div className="flex items-center justify-between border-b border-white/5 px-4 py-3">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-slate-100">
+          <div className="flex items-center justify-between border-b border-[var(--app-border)] px-4 py-3">
+            <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--app-text)]">
               <Layers className="h-4 w-4 text-violet-400" />
               Sucursales ({org.branches.length})
             </h2>
@@ -292,7 +292,7 @@ export default function OrganizationDetailView({ id }: { id: string }) {
 
           <div className="divide-y divide-white/5">
             {org.branches.length === 0 && (
-              <div className="px-4 py-10 text-center text-sm text-slate-500">
+              <div className="px-4 py-10 text-center text-sm text-[var(--app-text-faint)]">
                 Aún no se han registrado sucursales
               </div>
             )}
@@ -307,14 +307,14 @@ export default function OrganizationDetailView({ id }: { id: string }) {
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="truncate text-sm font-semibold text-slate-100">
+                    <span className="truncate text-sm font-semibold text-[var(--app-text)]">
                       {b.name}
                     </span>
-                    <span className="hidden rounded-full bg-white/5 px-1.5 py-px text-[10px] text-slate-500 sm:inline">
+                    <span className="hidden rounded-full bg-[var(--app-tint-2)] px-1.5 py-px text-[10px] text-[var(--app-text-faint)] sm:inline">
                       {STATUS_LABEL[b.status]}
                     </span>
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-500">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[var(--app-text-faint)]">
                     <span className="flex items-center gap-1">
                       <MapPin className="h-3 w-3" />
                       {b.city}, {b.country}
@@ -336,14 +336,14 @@ export default function OrganizationDetailView({ id }: { id: string }) {
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => setBranchForm(b)}
-                      className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-violet-300"
+                      className="grid h-8 w-8 place-items-center rounded-lg text-[var(--app-text-dim)] transition-colors hover:bg-[var(--app-tint-4)] hover:text-violet-300"
                       aria-label="Editar sucursal"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
                     <button
                       onClick={() => setDeleteBranch(b)}
-                      className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300"
+                      className="grid h-8 w-8 place-items-center rounded-lg text-[var(--app-text-dim)] transition-colors hover:bg-rose-500/10 hover:text-rose-300"
                       aria-label="Eliminar sucursal"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -357,15 +357,15 @@ export default function OrganizationDetailView({ id }: { id: string }) {
 
         {/* Related orgs */}
         <div className="overflow-hidden rounded-2xl glass-strong lg:col-span-2">
-          <div className="border-b border-white/5 px-4 py-3">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-slate-100">
+          <div className="border-b border-[var(--app-border)] px-4 py-3">
+            <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--app-text)]">
               <Building2 className="h-4 w-4 text-cyan-400" />
               Organizaciones relacionadas
             </h2>
           </div>
           <div className="divide-y divide-white/5">
             {org.related.length === 0 && (
-              <div className="px-4 py-10 text-center text-sm text-slate-500">
+              <div className="px-4 py-10 text-center text-sm text-[var(--app-text-faint)]">
                 Sin relaciones registradas
               </div>
             )}
@@ -373,16 +373,16 @@ export default function OrganizationDetailView({ id }: { id: string }) {
               <Link
                 key={r.id}
                 href={`/organizations/${r.id}`}
-                className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/5"
+                className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[var(--app-tint-2)]"
               >
-                <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-base">
+                <span className="grid h-9 w-9 place-items-center rounded-lg border border-[var(--app-border)] bg-[var(--app-tint-2)] text-base">
                   {r.logo || "◈"}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-semibold text-slate-100">
+                  <div className="truncate text-sm font-semibold text-[var(--app-text)]">
                     {r.name}
                   </div>
-                  <div className="truncate text-[11px] text-slate-500">
+                  <div className="truncate text-[11px] text-[var(--app-text-faint)]">
                     {r.city}, {r.country}
                   </div>
                 </div>
@@ -456,13 +456,13 @@ function InfoStat({
 }) {
   return (
     <div className="rounded-2xl glass p-4 text-center">
-      <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-white/5">
+      <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--app-tint-2)]">
         {icon}
       </div>
-      <div className="text-xl leading-tight font-bold text-slate-100">
+      <div className="text-xl leading-tight font-bold text-[var(--app-text)]">
         {value}
       </div>
-      <div className="text-[11px] text-slate-500">{label}</div>
+      <div className="text-[11px] text-[var(--app-text-faint)]">{label}</div>
     </div>
   );
 }

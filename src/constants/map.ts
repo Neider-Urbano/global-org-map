@@ -7,11 +7,21 @@ export interface MapStyle {
   maxZoom: number;
 }
 
+// Desde el 28-08-2026 CARTO exige API key para sus tiles gratuitos (antes
+// anónimos); sin key, los tiles llegan igual pero con una marca de agua
+// "API KEY REQUIRED". La key es gratis (5M tiles/mes) y se pide en
+// https://carto.com/basemaps/apikey/ — se manda por correo sin aprobación.
+const CARTO_API_KEY = process.env.NEXT_PUBLIC_CARTO_API_KEY ?? "";
+const cartoUrl = (style: string) =>
+  `https://basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png${
+    CARTO_API_KEY ? `?key=${CARTO_API_KEY}` : ""
+  }`;
+
 export const MAP_STYLES: MapStyle[] = [
   {
     id: "dark",
     label: "Oscuro",
-    url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    url: cartoUrl("dark_all"),
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
     minZoom: 1,
@@ -20,7 +30,7 @@ export const MAP_STYLES: MapStyle[] = [
   {
     id: "standard",
     label: "Estándar",
-    url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+    url: cartoUrl("rastertiles/voyager"),
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
     minZoom: 1,

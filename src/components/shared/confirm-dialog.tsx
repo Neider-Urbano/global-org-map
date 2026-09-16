@@ -29,8 +29,8 @@ export function ConfirmDialog({
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onCancel()}>
       <DialogContent className="max-w-sm rounded-2xl glass-strong p-0 shadow-2xl shadow-black/60">
-        <div className="flex items-center justify-between border-b border-white/5 px-5 py-4">
-          <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-100">
+        <div className="flex items-center justify-between border-b border-[var(--app-border)] px-5 py-4">
+          <DialogTitle className="flex items-center gap-2 text-base font-bold text-[var(--app-text)]">
             <AlertTriangle
               className={`h-4 w-4 ${destructive ? "text-rose-400" : "text-amber-400"}`}
             />
@@ -38,7 +38,7 @@ export function ConfirmDialog({
           </DialogTitle>
           <button
             onClick={onCancel}
-            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-slate-200"
+            className="grid h-8 w-8 place-items-center rounded-lg text-[var(--app-text-dim)] hover:bg-[var(--app-tint-4)] hover:text-[var(--app-text)]"
             aria-label="Cerrar"
           >
             <X className="h-4 w-4" />
@@ -46,13 +46,13 @@ export function ConfirmDialog({
         </div>
 
         <div className="px-5 py-4">
-          <p className="text-sm leading-relaxed text-slate-400">{description}</p>
+          <p className="text-sm leading-relaxed text-[var(--app-text-dim)]">{description}</p>
         </div>
 
-        <div className="flex justify-end gap-2 border-t border-white/5 px-5 py-4">
+        <div className="flex justify-end gap-2 border-t border-[var(--app-border)] px-5 py-4">
           <button
             onClick={onCancel}
-            className="rounded-lg px-4 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-slate-200"
+            className="rounded-lg px-4 py-2 text-sm text-[var(--app-text-dim)] hover:bg-[var(--app-tint-2)] hover:text-[var(--app-text)]"
           >
             {cancelLabel}
           </button>

@@ -1,4 +1,4 @@
-export const APP_NAME = "Global Org Map";
+export const APP_NAME = "Orbita";
 export const APP_TAGLINE = "Centro de Monitoreo Geográfico";
 
 export const ORG_STATUSES = [

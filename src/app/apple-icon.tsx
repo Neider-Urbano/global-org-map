@@ -3,14 +3,36 @@ import { ImageResponse } from "next/og";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-function Node({
+function Ring({ rotate, color }: { rotate: number; color: string }) {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 44,
+        left: 6,
+        width: 128,
+        height: 52,
+        borderRadius: "50%",
+        border: `3px solid ${color}`,
+        transform: `rotate(${rotate}deg)`,
+        display: "flex",
+      }}
+    />
+  );
+}
+
+function Dot({
   top,
   left,
   d,
+  background,
+  glow,
 }: {
   top: number;
   left: number;
   d: number;
+  background: string;
+  glow?: string;
 }) {
   return (
     <div
@@ -22,8 +44,8 @@ function Node({
         height: d,
         borderRadius: "50%",
         display: "flex",
-        background: "radial-gradient(circle at 35% 30%, #a5f3fc, #06b6d4)",
-        boxShadow: "0 0 18px rgba(34,211,238,0.85)",
+        background,
+        boxShadow: glow,
       }}
     />
   );
@@ -42,43 +64,18 @@ export default function AppleIcon() {
           background: "linear-gradient(135deg, #0b1120 0%, #16233d 100%)",
         }}
       >
-        <div
-          style={{
-            position: "relative",
-            width: 120,
-            height: 100,
-            display: "flex",
-          }}
-        >
-          {/* connecting lines */}
-          <div
-            style={{
-              position: "absolute",
-              top: 46,
-              left: 20,
-              width: 44,
-              height: 3,
-              background: "rgba(34,211,238,0.7)",
-              transform: "rotate(18deg)",
-              display: "flex",
-            }}
+        <div style={{ position: "relative", width: 140, height: 140, display: "flex" }}>
+          <Ring rotate={-25} color="rgba(34,211,238,0.85)" />
+          <Ring rotate={25} color="rgba(139,92,246,0.85)" />
+          <Dot top={35} left={120} d={16} background="#22d3ee" glow="0 0 18px rgba(34,211,238,0.9)" />
+          <Dot top={35} left={4} d={16} background="#8b5cf6" glow="0 0 18px rgba(139,92,246,0.9)" />
+          <Dot
+            top={57}
+            left={57}
+            d={26}
+            background="radial-gradient(circle at 35% 30%, #a5f3fc, #8b5cf6)"
+            glow="0 0 24px rgba(139,92,246,0.75)"
           />
-          <div
-            style={{
-              position: "absolute",
-              top: 46,
-              left: 58,
-              width: 44,
-              height: 3,
-              background: "rgba(34,211,238,0.7)",
-              transform: "rotate(-18deg)",
-              display: "flex",
-            }}
-          />
-
-          <Node top={0} left={50} d={20} />
-          <Node top={62} left={0} d={16} />
-          <Node top={62} left={100} d={16} />
         </div>
       </div>
     ),

@@ -131,14 +131,14 @@ export default function BranchFormDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="z-100 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl glass-strong p-0 shadow-2xl shadow-black/60">
-        <div className="flex items-center justify-between border-b border-white/5 px-5 py-4">
-          <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-100">
+        <div className="flex items-center justify-between border-b border-[var(--app-border)] px-5 py-4">
+          <DialogTitle className="flex items-center gap-2 text-base font-bold text-[var(--app-text)]">
             <MapPin className="h-4 w-4 text-violet-400" />
             {branch ? "Editar sucursal" : "Nueva sucursal"}
           </DialogTitle>
           <button
             onClick={() => onOpenChange(false)}
-            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-slate-200"
+            className="grid h-8 w-8 place-items-center rounded-lg text-[var(--app-text-dim)] hover:bg-[var(--app-tint-4)] hover:text-[var(--app-text)]"
             aria-label="Cerrar"
           >
             <X className="h-4 w-4" />
@@ -268,11 +268,11 @@ export default function BranchFormDialog({
             <LocationPicker value={coords} onResult={onPlace} compact />
           </Field>
 
-          <div className="flex justify-end gap-2 border-t border-white/5 pt-4">
+          <div className="flex justify-end gap-2 border-t border-[var(--app-border)] pt-4">
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="rounded-lg px-4 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-slate-200"
+              className="rounded-lg px-4 py-2 text-sm text-[var(--app-text-dim)] hover:bg-[var(--app-tint-2)] hover:text-[var(--app-text)]"
             >
               Cancelar
             </button>
@@ -302,7 +302,7 @@ function Field({
 }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mb-1 block text-[11px] font-medium text-slate-400">
+      <span className="mb-1 block text-[11px] font-medium text-[var(--app-text-dim)]">
         {label}
       </span>
       {children}

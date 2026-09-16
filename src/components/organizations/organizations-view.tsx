@@ -137,16 +137,16 @@ export default function OrganizationsView() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#0b1120] grid-bg">
+    <div className="grid-bg relative min-h-screen bg-[var(--app-bg)]">
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
         {/* Header */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-100">
+            <h1 className="flex items-center gap-2 text-2xl font-bold text-[var(--app-text)]">
               <Building2 className="h-6 w-6 text-cyan-400" />
               Organizaciones
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[var(--app-text-faint)]">
               {data?.total ?? "…"} organizaciones registradas en el monitoreo
             </p>
           </div>
@@ -154,7 +154,7 @@ export default function OrganizationsView() {
             <button
               onClick={exportCsv}
               disabled={exporting}
-              className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:bg-white/10"
+              className="flex items-center gap-1.5 rounded-lg border border-[var(--app-border)] bg-[var(--app-tint-2)] px-3.5 py-2 text-xs font-medium text-[var(--app-text-dim)] transition-all hover:bg-[var(--app-tint-4)]"
             >
               {exporting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
               Exportar CSV
@@ -173,12 +173,12 @@ export default function OrganizationsView() {
         {/* Filters */}
         <div className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl glass p-3">
           <div className="relative min-w-52 flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--app-text-faint)]" />
             <input
               value={q}
               onChange={(e) => applySearch(e.target.value)}
               placeholder="Buscar por nombre, ciudad, país…"
-              className="w-full rounded-lg glass px-8 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none"
+              className="w-full rounded-lg glass px-8 py-2 text-xs text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:border-cyan-400/50 focus:outline-none"
             />
           </div>
 
@@ -233,7 +233,7 @@ export default function OrganizationsView() {
 
           <button
             onClick={() => setFilters((f) => ({ ...f, sortDir: f.sortDir === "asc" ? "desc" : "asc" }))}
-            className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300"
+            className="flex items-center gap-1 rounded-lg border border-[var(--app-border)] bg-[var(--app-tint-2)] px-3 py-2 text-xs text-[var(--app-text-dim)]"
             title="Invertir orden"
           >
             <Filter className="h-3.5 w-3.5" />
@@ -245,19 +245,19 @@ export default function OrganizationsView() {
         <div className="overflow-hidden rounded-2xl glass-strong">
           <Table>
             <TableHeader>
-              <TableRow className="border-b border-white/5 hover:bg-transparent">
-                <TableHead className="text-[11px] uppercase tracking-wider text-slate-500">Organización</TableHead>
-                <TableHead className="text-[11px] uppercase tracking-wider text-slate-500">Ubicación</TableHead>
-                <TableHead className="text-right text-[11px] uppercase tracking-wider text-slate-500">Colaboradores</TableHead>
-                <TableHead className="text-right text-[11px] uppercase tracking-wider text-slate-500">Sucursales</TableHead>
-                <TableHead className="text-[11px] uppercase tracking-wider text-slate-500">Estado</TableHead>
-                <TableHead className="text-right text-[11px] uppercase tracking-wider text-slate-500">Acciones</TableHead>
+              <TableRow className="border-b border-[var(--app-border)] hover:bg-transparent">
+                <TableHead className="text-[11px] uppercase tracking-wider text-[var(--app-text-faint)]">Organización</TableHead>
+                <TableHead className="text-[11px] uppercase tracking-wider text-[var(--app-text-faint)]">Ubicación</TableHead>
+                <TableHead className="text-right text-[11px] uppercase tracking-wider text-[var(--app-text-faint)]">Colaboradores</TableHead>
+                <TableHead className="text-right text-[11px] uppercase tracking-wider text-[var(--app-text-faint)]">Sucursales</TableHead>
+                <TableHead className="text-[11px] uppercase tracking-wider text-[var(--app-text-faint)]">Estado</TableHead>
+                <TableHead className="text-right text-[11px] uppercase tracking-wider text-[var(--app-text-faint)]">Acciones</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading && (
                 <TableRow>
-                  <TableCell colSpan={6} className="py-12 text-center text-slate-400">
+                  <TableCell colSpan={6} className="py-12 text-center text-[var(--app-text-dim)]">
                     <Loader2 className="mx-auto h-6 w-6 animate-spin text-cyan-400" />
                     Cargando organizaciones…
                   </TableCell>
@@ -265,7 +265,7 @@ export default function OrganizationsView() {
               )}
               {!isLoading && (data?.items.length ?? 0) === 0 && (
                 <TableRow>
-                  <TableCell colSpan={6} className="py-12 text-center text-slate-500">
+                  <TableCell colSpan={6} className="py-12 text-center text-[var(--app-text-faint)]">
                     No hay organizaciones con los filtros actuales
                   </TableCell>
                 </TableRow>
@@ -273,16 +273,16 @@ export default function OrganizationsView() {
               {data?.items.map((org) => (
                 <TableRow
                   key={org.id}
-                  className={`border-b border-white/5 ${isFetching ? "opacity-60" : ""}`}
+                  className={`border-b border-[var(--app-border)] ${isFetching ? "opacity-60" : ""}`}
                 >
                   <TableCell className="py-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-base">
+                      <span className="grid h-9 w-9 place-items-center rounded-lg border border-[var(--app-border)] bg-[var(--app-tint-2)] text-base">
                         {org.logo || "◈"}
                       </span>
                       <div>
-                        <div className="text-sm font-semibold text-slate-100">{org.name}</div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-sm font-semibold text-[var(--app-text)]">{org.name}</div>
+                        <div className="text-[11px] text-[var(--app-text-faint)]">
                           {org.foundedAt
                             ? `Fundada ${new Date(org.foundedAt).getFullYear()}`
                             : "—"}
@@ -291,23 +291,23 @@ export default function OrganizationsView() {
                     </div>
                   </TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                    <div className="flex items-center gap-1.5 text-xs text-[var(--app-text-dim)]">
                       <MapPin className="h-3 w-3 text-cyan-400" />
                       <span className="max-w-40 truncate">
                         {org.city}, {org.country}
                       </span>
                     </div>
                   </TableCell>
-                  <TableCell className="text-right text-sm text-slate-300">
+                  <TableCell className="text-right text-sm text-[var(--app-text-dim)]">
                     {(org.employees ?? 0).toLocaleString("es")}
                   </TableCell>
-                  <TableCell className="text-right text-sm text-slate-300">{org.branchCount}</TableCell>
+                  <TableCell className="text-right text-sm text-[var(--app-text-dim)]">{org.branchCount}</TableCell>
                   <TableCell>
                     <span
                       className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                         org.status === "ACTIVE"
                           ? "bg-emerald-500/15 text-emerald-400"
-                          : "bg-slate-500/20 text-slate-400"
+                          : "bg-slate-500/20 text-[var(--app-text-dim)]"
                       }`}
                     >
                       {STATUS_LABEL[org.status]}
@@ -317,7 +317,7 @@ export default function OrganizationsView() {
                     <div className="flex justify-end gap-1">
                       <Link
                         href={`/organizations/${org.id}`}
-                        className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-cyan-300"
+                        className="grid h-8 w-8 place-items-center rounded-lg text-[var(--app-text-dim)] transition-colors hover:bg-[var(--app-tint-4)] hover:text-cyan-300"
                         aria-label="Ver"
                       >
                         <Eye className="h-4 w-4" />
@@ -326,14 +326,14 @@ export default function OrganizationsView() {
                         <>
                           <button
                             onClick={() => openEdit(org)}
-                            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-violet-300"
+                            className="grid h-8 w-8 place-items-center rounded-lg text-[var(--app-text-dim)] transition-colors hover:bg-[var(--app-tint-4)] hover:text-violet-300"
                             aria-label="Editar"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
                           <button
                             onClick={() => setDeleteTarget(org)}
-                            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300"
+                            className="grid h-8 w-8 place-items-center rounded-lg text-[var(--app-text-dim)] transition-colors hover:bg-rose-500/10 hover:text-rose-300"
                             aria-label="Eliminar"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -349,15 +349,15 @@ export default function OrganizationsView() {
 
           {/* Pagination */}
           {data && data.totalPages > 1 && (
-            <div className="flex items-center justify-between border-t border-white/5 px-4 py-3">
-              <span className="text-xs text-slate-500">
+            <div className="flex items-center justify-between border-t border-[var(--app-border)] px-4 py-3">
+              <span className="text-xs text-[var(--app-text-faint)]">
                 Página {data.page} de {data.totalPages} · {data.total} resultados
               </span>
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setPage(data.page - 1)}
                   disabled={data.page <= 1}
-                  className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-slate-300 disabled:opacity-30"
+                  className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--app-border)] text-[var(--app-text-dim)] disabled:opacity-30"
                   aria-label="Anterior"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -365,7 +365,7 @@ export default function OrganizationsView() {
                 <button
                   onClick={() => setPage(data.page + 1)}
                   disabled={data.page >= data.totalPages}
-                  className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-slate-300 disabled:opacity-30"
+                  className="grid h-8 w-8 place-items-center rounded-lg border border-[var(--app-border)] text-[var(--app-text-dim)] disabled:opacity-30"
                   aria-label="Siguiente"
                 >
                   <ChevronRight className="h-4 w-4" />

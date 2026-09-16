@@ -764,7 +764,7 @@ async function main() {
         {
           userId: admin.id,
           type: "WELCOME",
-          message: "Bienvenido a Global Org Map. Tu centro de monitoreo geográfico está listo.",
+          message: "Bienvenido a Orbita. Tu centro de monitoreo geográfico está listo.",
           organizationId: relatedMap.get("NovaTech Solutions"),
         },
         {

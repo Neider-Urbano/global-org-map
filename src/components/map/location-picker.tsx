@@ -78,7 +78,7 @@ export default function LocationPicker({
       {/* Address search + locate */}
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--app-text-faint)]" />
           <input
             value={q}
             onChange={(e) => {
@@ -88,7 +88,7 @@ export default function LocationPicker({
             }}
             onBlur={() => setTimeout(() => setResults([]), 150)}
             placeholder="Buscar dirección, ciudad o país…"
-            className="w-full rounded-lg glass px-8 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/50 focus:outline-none"
+            className="w-full rounded-lg glass px-8 py-2 text-xs text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:border-cyan-400/50 focus:outline-none"
           />
           {isFetching && (
             <Loader2 className="absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 animate-spin text-cyan-400" />
@@ -103,10 +103,10 @@ export default function LocationPicker({
                 >
                   <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400" />
                   <span className="min-w-0">
-                    <span className="block truncate text-xs text-slate-200">
+                    <span className="block truncate text-xs text-[var(--app-text)]">
                       {r.displayName}
                     </span>
-                    <span className="block text-[10px] text-slate-500">
+                    <span className="block text-[10px] text-[var(--app-text-faint)]">
                       {r.country}
                       {r.state ? ` · ${r.state}` : ""}
                       {r.city ? ` · ${r.city}` : ""}
@@ -133,7 +133,7 @@ export default function LocationPicker({
       </div>
 
       {/* Mini map */}
-      <div className="overflow-hidden rounded-xl border border-white/10">
+      <div className="overflow-hidden rounded-xl border border-[var(--app-border)]">
         <MapView
           height={compact ? "160px" : "220px"}
           organizations={[]}
@@ -147,8 +147,8 @@ export default function LocationPicker({
       </div>
 
       {/* Coords readout */}
-      <div className="flex items-center justify-between rounded-lg border border-white/5 bg-white/[0.03] px-3 py-2">
-        <span className="flex items-center gap-1.5 text-[11px] text-slate-400">
+      <div className="flex items-center justify-between rounded-lg border border-[var(--app-border)] bg-[var(--app-tint-1)] px-3 py-2">
+        <span className="flex items-center gap-1.5 text-[11px] text-[var(--app-text-dim)]">
           <MapPin className="h-3.5 w-3.5 text-cyan-400" />
           {coords ? (
             <span className="font-mono">
@@ -165,7 +165,7 @@ export default function LocationPicker({
               setCoords(null);
               onResult(null);
             }}
-            className="text-[10px] text-slate-500 hover:text-rose-300"
+            className="text-[10px] text-[var(--app-text-faint)] hover:text-rose-300"
           >
             Limpiar
           </button>

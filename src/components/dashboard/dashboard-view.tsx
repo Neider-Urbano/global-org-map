@@ -39,7 +39,7 @@ export default function DashboardView() {
       <div className="grid min-h-[60vh] place-items-center">
         <div className="text-center">
           <Loader2 className="mx-auto h-8 w-8 animate-spin text-cyan-400" />
-          <p className="mt-3 text-sm text-slate-500">Calculando métricas globales…</p>
+          <p className="mt-3 text-sm text-[var(--app-text-faint)]">Calculando métricas globales…</p>
         </div>
       </div>
     );
@@ -70,11 +70,11 @@ export default function DashboardView() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-100">
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-[var(--app-text)]">
           <Activity className="h-6 w-6 text-cyan-400" />
           Dashboard global
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-[var(--app-text-faint)]">
           Visión general de todas las organizaciones y sucursales monitoreadas
         </p>
       </div>
@@ -232,8 +232,8 @@ export default function DashboardView() {
 
       {/* Recent orgs */}
       <div className="mt-5 overflow-hidden rounded-2xl glass-strong">
-        <div className="flex items-center justify-between border-b border-white/5 px-4 py-3">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-slate-100">
+        <div className="flex items-center justify-between border-b border-[var(--app-border)] px-4 py-3">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--app-text)]">
             <MapPin className="h-4 w-4 text-cyan-400" />
             Organizaciones recientes
           </h2>
@@ -246,20 +246,20 @@ export default function DashboardView() {
             <Link
               key={o.id}
               href={`/organizations/${o.id}`}
-              className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/5"
+              className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[var(--app-tint-2)]"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-base">
+              <span className="grid h-9 w-9 place-items-center rounded-lg border border-[var(--app-border)] bg-[var(--app-tint-2)] text-base">
                 {o.logo || "◈"}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-sm font-semibold text-slate-100">{o.name}</div>
-                <div className="truncate text-[11px] text-slate-500">
+                <div className="truncate text-sm font-semibold text-[var(--app-text)]">{o.name}</div>
+                <div className="truncate text-[11px] text-[var(--app-text-faint)]">
                   {o.city}, {o.country}
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-xs text-slate-300">{o.branchCount} suc.</div>
-                <div className="text-[10px] text-slate-500">
+                <div className="text-xs text-[var(--app-text-dim)]">{o.branchCount} suc.</div>
+                <div className="text-[10px] text-[var(--app-text-faint)]">
                   {new Date(o.createdAt).toLocaleDateString("es", {
                     day: "2-digit",
                     month: "short",
@@ -286,11 +286,11 @@ function Kpi({
 }) {
   return (
     <div className="rounded-2xl glass p-4">
-      <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-white/5">
+      <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--app-tint-2)]">
         {icon}
       </div>
-      <div className="text-xl leading-tight font-bold text-slate-100">{value}</div>
-      <div className="mt-0.5 text-[11px] text-slate-500">{label}</div>
+      <div className="text-xl leading-tight font-bold text-[var(--app-text)]">{value}</div>
+      <div className="mt-0.5 text-[11px] text-[var(--app-text-faint)]">{label}</div>
     </div>
   );
 }
@@ -306,7 +306,7 @@ function ChartCard({
 }) {
   return (
     <div className="rounded-2xl glass-strong p-4">
-      <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-100">
+      <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-[var(--app-text)]">
         {icon}
         {title}
       </h2>

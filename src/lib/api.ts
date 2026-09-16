@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUser, type SessionPayload } from "@/lib/auth";
+import { logError } from "@/lib/logger";
 
 export class ApiError extends Error {
   status: number;
@@ -61,7 +62,7 @@ export async function route(handler: RouteHandler): Promise<Response> {
     if (err instanceof ApiError) {
       return fail(err.message, err.status);
     }
-    console.error("[api]", err);
+    logError("Unhandled API error", err);
     return fail("Error interno del servidor", 500);
   }
 }
