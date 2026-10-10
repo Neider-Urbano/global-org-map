@@ -12,6 +12,7 @@ import {
   LogOut,
   Map as MapIcon,
   Moon,
+  Radar,
   Sun,
 } from "lucide-react";
 import { useAuth, useLanguage, useTheme } from "@/components/providers";
@@ -27,6 +28,7 @@ const LINKS = [
   { href: "/organizations", key: "organizations" as const, icon: Building2 },
   { href: "/dashboard", key: "dashboard" as const, icon: LayoutDashboard },
   { href: "/embed", key: "embed" as const, icon: Code2 },
+  { href: "/command-center", key: "command" as const, icon: Radar },
 ];
 
 export default function AppHeader() {

@@ -482,6 +482,12 @@
   border: none;
 }
 
+/* Pines del centro de comando: React renderiza dentro vía portal */
+.orb-marker {
+  background: transparent;
+  border: none;
+}
+
 .gom-hq {
   position: relative;
   display: grid;

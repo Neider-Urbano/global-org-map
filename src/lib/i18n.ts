@@ -9,6 +9,7 @@ export const dict = {
     organizations: { es: "Organizaciones", en: "Organizations" },
     dashboard: { es: "Dashboard", en: "Dashboard" },
     embed: { es: "Embed", en: "Embed" },
+    command: { es: "Comando", en: "Command" },
     search: { es: "Buscar organización, sucursal o país…", en: "Search organization, branch or country…" },
     login: { es: "Iniciar sesión", en: "Sign in" },
     logout: { es: "Cerrar sesión", en: "Sign out" },
